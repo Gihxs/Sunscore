@@ -31,14 +31,16 @@ Em caso de falha na API ou ausência de internet, o app usa dados mockados basea
 
 ##  Arquitetura — MVVM
 
-app/src/main/java/com/sunscore/
+```
+app/src/main/java/com/github/gihxs/sunscore/
 ├── model/           - Data classes (SolarReport, SolarAlert, SolarApiResponse...)
 ├── service/         - Interface Retrofit (NasaPowerService) + Factory
 ├── viewmodel/       - SunScoreViewModel + SunScoreUiState (sealed class)
-├── ui/theme/        - Cores e MaterialTheme 
+├── ui/theme/        - Cores e MaterialTheme
 │   └── screens/     - HomeScreen, SimulationScreen e DashboardScreen
 ├── navigation/      - AppNavigation (Navigation Compose)
 └── MainActivity.kt
+```
 
 Segue o padrão **MVVM** com `StateFlow` para gerenciamento de estado reativo.
 
@@ -53,21 +55,21 @@ Segue o padrão **MVVM** com `StateFlow` para gerenciamento de estado reativo.
 ##  Fluxo do App
 **HomeScreen** Tela inicial com logo, nome e descrição do app
 
-![HomeScreen](screenshots/HomeScreen.png)
+<img src="screenshots/HomeScreen.png" width="300"/>
 
 **SimulationScreen** Usuário preenche endereço, área e tipo de instalação com seleção por FilterChip (Residencial / Comercial / Industrial)
 
-![SimulationScreen](screenshots/SimulationScreen.png)
+<img src="screenshots/SimulationScreen.png" width="300"/>
 
 Ao confirmar, `viewModel.generateReport()` é chamado e consome a NASA POWER API.
 
 **DashboardScreen** Loading → consulta satélites
 
-![DashboardScreenLoading](screenshots/DashboardScreenLoading.png)
+<img src="screenshots/DashboardScreenLoading.png" width="300"/>
 
 Sucesso: exibe SunScore (0–100), Payback, TIR, Economia/mês, Geração/mês, alertas orbitais e fontes de dados utilizadas.
 
-![DashboardScreen](screenshots/DashboardScreen.png)
+<img src="screenshots/DashboardScreen.png" width="300"/>
 
 Em caso de erro, exibe mensagem e botão para voltar. Fallback automático com dados mockados caso a API esteja indisponível.
 
