@@ -45,7 +45,7 @@ app/src/main/java/com/github/gihxs/sunscore/
 Segue o padrão **MVVM** com `StateFlow` para gerenciamento de estado reativo.
 
 ---
-## Limitações conhecidas
+## Limitações
 
 - As coordenadas geográficas estão fixas em São Paulo (lat -23.5505, lon -46.6333) independente do endereço digitado. A conversão de endereço em coordenadas reais requer integração com uma API de geocoding, não implementada nesta versão.
 - Os dados de aerossóis (Sentinel-5P), clima espacial (NOAA SWPC), temperatura de superfície (MODIS/Terra) e cobertura de nuvens (GOES-16) mencionados nos alertas são simulados. Apenas a NASA POWER API é consumida de fato.
